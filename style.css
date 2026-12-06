@@ -103,6 +103,39 @@ header.hero { padding: 4rem 0 2rem; }
   background: var(--accent-soft);
 }
 
+.topnav a[aria-current="page"] { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.35em; }
+
+/* Page titles on inner pages */
+body.page main > section:first-child { border-top: 0; padding-top: 3rem; }
+body.page h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+/* Buttons that lead to other pages */
+.btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin-top: 0.5rem; }
+.btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  text-decoration: none;
+  color: var(--fg);
+}
+.btn strong { font-family: var(--serif); font-size: 1.1rem; color: var(--accent); }
+.btn span { color: var(--muted); font-size: 0.93rem; }
+.btn:hover { border-color: var(--accent); }
+.btn-small { display: inline-block; padding: 0.5rem 1rem; color: var(--accent); }
+section.pagenav { padding: 1.5rem 0 2rem; }
+
+@media (max-width: 34rem) { .btns { grid-template-columns: 1fr; } }
+
 /* Sections */
 section { padding: 2.25rem 0; border-top: 1px solid var(--rule); }
 h2 {
