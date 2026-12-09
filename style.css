@@ -281,7 +281,7 @@ body.home section.block.last { padding-bottom: 5rem; }
 body.home .hero h1 { font-size: clamp(2.4rem, 6vw, 3.5rem); }
 body.home .hero .tagline { margin-bottom: 0.9rem; }
 body.home .hero .linkrow { margin-top: 1.4rem; }
-body.home .portrait { width: 13.75rem; height: 13.75rem; border-width: 5px; }
+body.home .portrait { width: 100%; max-width: 27.5rem; height: auto; aspect-ratio: 3 / 2; border-radius: 18px; border: 0; object-fit: cover; object-position: 50% 40%; flex: 1 1 20rem; }
 
 .chapters { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0.5rem 0 3.5rem; }
 .chapters a {
@@ -373,13 +373,13 @@ body.home .portrait { width: 13.75rem; height: 13.75rem; border-width: 5px; }
 }
 .course .cnum { font-family: var(--serif); font-size: 1.1rem; color: var(--accent); }
 .course .cname { font-family: var(--serif); font-size: 1.3rem; line-height: 1.25; margin-top: auto; }
-.course.upcoming { background: var(--bg); border: 1.5px dashed var(--muted); position: relative; }
+.course.upcoming { background: var(--bg); border: 1.5px dashed var(--muted); }
 .course.upcoming .cnum { color: var(--muted); }
-.course .tag {
-  position: absolute; top: 1.2rem; right: 1.3rem;
-  font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
-  color: var(--accent); border: 1px solid var(--accent); padding: 0.1rem 0.6rem; border-radius: 999px;
-}
+.course .ctop { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.course .ctags { display: flex; gap: 0.35rem; }
+.course .dept, .course .tag { font-size: 0.72rem; font-weight: 600; padding: 0.12rem 0.6rem; border-radius: 999px; color: var(--accent); }
+.course .dept { background: var(--accent-soft); }
+.course .tag { letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--accent); }
 
 /* Writing */
 .org-head { margin-bottom: 1rem; }
@@ -419,6 +419,7 @@ body.home .portrait { width: 13.75rem; height: 13.75rem; border-width: 5px; }
 @media (max-width: 34rem) {
   body.home .wrap { padding: 0 1.1rem; }
   .course { width: 16rem; }
+  body.home .portrait { max-width: 100%; }
   .article { width: 16.5rem; }
   .sec-head h2 { font-size: 1.7rem; }
   .degree h3 { font-size: 1.5rem; }
